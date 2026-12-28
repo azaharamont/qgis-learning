@@ -1,53 +1,60 @@
-# QGIS — aprendizaje GIS
+# QGIS — GIS learning notebook
 
-Repositorio pequeño y personal para aprender QGIS y PyQGIS paso a paso, en español.
-No es un fork de QGIS: es tu cuaderno de prácticas. QGIS es software libre (GPL);
-aquí solo guardas tus proyectos, scripts y ejercicios.
+A small personal repository to learn QGIS and PyQGIS step by step.
+This is not a fork of QGIS: it is a practice notebook. QGIS is free
+software (GPL); this repository only holds practice projects, scripts
+and exercises.
 
-## Ruta de aprendizaje breve
+> Nota: los ejercicios también están en español en `ejercicios/`.
 
-### 1. Instalar QGIS
-- Descarga la versión estable (LTR) desde https://qgis.org/download/
-- En Windows, instalador oficial; en Mac, el paquete oficial. Sin cuentas ni pagos.
-- Comprueba que abre y que ves el panel de capas (izquierda) y el lienzo del mapa.
+## Short learning path
 
-### 2. Capas
-- Una capa es un conjunto de datos geográficos: puntos, líneas o polígonos
-  (vectorial) o una imagen con coordenadas (ráster, p. ej. ortofoto).
-- Práctica: `Capa → Añadir capa → Añadir capa vectorial` y carga
+### 1. Install QGIS
+- Download the stable (LTR) version from https://qgis.org/download/
+- Windows: official installer. Mac: official package. No accounts, no payment.
+- Check that it opens and you can see the Layers panel and the map canvas.
+
+### 2. Layers
+- A layer is a set of geographic data: points, lines or polygons
+  (vector), or an image with coordinates (raster, e.g. an orthophoto).
+- Practice: `Layer → Add Layer → Add Vector Layer` and load
   `datos/puntos-arroyomolinos.geojson`.
-- Abre la tabla de atributos (clic derecho en la capa) y mira los campos.
+- Open the attribute table (right-click the layer) and inspect the fields.
 
-### 3. CRS (sistema de coordenadas)
-- CRS = cómo se sitúan los datos sobre la Tierra. Los más usados aquí:
-  - **EPSG:4326** (WGS84, lat/lon): GPS y GeoJSON.
-  - **EPSG:25830** (ETRS89 / UTM 30N): cartografía oficial en la Península,
-    en metros; ideal para medir distancias y superficies.
-- Si dos capas no coinciden en el mapa, casi siempre es un CRS mal asignado.
-  Reproyectar = convertir de verdad las coordenadas; asignar = solo cambiar la etiqueta.
-- Práctica: reproyecta la capa de puntos a EPSG:25830 (ver script de ejemplo).
+### 3. CRS (coordinate reference system)
+- CRS = how data is placed on Earth. The most useful ones here:
+  - **EPSG:4326** (WGS84, lat/lon): GPS and GeoJSON.
+  - **EPSG:25830** (ETRS89 / UTM 30N): official mapping in mainland Spain,
+    in metres; ideal for measuring distances and areas.
+- If two layers do not line up on the map, it is almost always a wrong CRS.
+  Reprojecting converts coordinates for real; assigning only changes the label.
+- Practice: reproject the points layer to EPSG:25830 (see the example script).
 
-### 4. Simbología
-- Clic derecho en la capa → `Propiedades → Simbología`.
-- Prueba: símbolo único, categorizado por el campo `tipo`, y etiquetas con `nombre`.
-- Guarda el estilo como `.qml` junto a la capa para reutilizarlo.
+### 4. Symbology
+- Right-click the layer → `Properties → Symbology`.
+- Try: single symbol, categorized by the `tipo` field, labels with `nombre`.
+- Save the style as `.qml` next to the layer to reuse it.
 
-### 5. PyQGIS (Python dentro de QGIS)
-- Abre la consola: `Complementos → Consola Python`.
-- Ejecuta `scripts/ejemplo_pyqgis.py` ajustando las rutas.
-- Ideas clave: `QgsVectorLayer` carga datos, `QgsCoordinateTransform` reproyecta,
-  `QgsVectorFileWriter` exporta (p. ej. a GeoJSON).
+### 5. PyQGIS (Python inside QGIS)
+- Open the console: `Plugins → Python Console`.
+- Run `scripts/ejemplo_pyqgis.py` adjusting the paths.
+- Key ideas: `QgsVectorLayer` loads data, `QgsCoordinateTransform`
+  reprojects, `QgsVectorFileWriter` exports (e.g. to GeoJSON).
 
-## Ejercicio práctico
-`ejercicios/ejercicio-01-puntos.md`: cargar los puntos de Arroyomolinos/Madrid,
-simbolizar por tipo, reproyectar a UTM y exportar a GeoJSON.
+## Practical exercise
+`ejercicios/ejercicio-01-puntos.md`: load the Arroyomolinos/Madrid points,
+symbolize by type, reproject to UTM and export to GeoJSON.
 
-## Datos
-`datos/puntos-arroyomolinos.geojson`: puntos de ejemplo generados, con coordenadas
-públicas aproximadas de lugares públicos (ayuntamiento, centro comercial, etc.).
-Sin datos personales. Úsalos solo para practicar.
+## Data
+`datos/puntos-arroyomolinos.geojson`: generated example points with
+approximate public coordinates of public places (town hall, shopping
+centre, etc.). No personal data. Practice use only.
 
-## Seguridad y buenas prácticas
-- Nunca subas datos personales, claves ni rutas privadas a un repositorio público.
-- Trabaja con copias: el GeoJSON original no se sobrescribe; exporta a otro nombre.
-- Anota en cada ejercicio qué CRS entra y qué CRS sale.
+## Safety and good practice
+- Never upload personal data, keys or private paths to a public repository.
+- Work on copies: never overwrite the original GeoJSON; export to a new name.
+- Note in every exercise which CRS goes in and which CRS comes out.
+
+## License
+Practice material in this repository: MIT. QGIS itself is GPL-licensed
+free software from the QGIS project (https://qgis.org/).
